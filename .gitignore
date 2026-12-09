@@ -1,0 +1,40 @@
+﻿
+# Dependencies
+/node_modules/
+
+# Next.js
+/.next/
+/out/
+/build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment
+.env*
+!.env.example
+
+# Testing
+/playwright-report/
+/test-results/
+
+# Deployment
+/.netlify/
+/.vercel/
+
+# Logs
+*.log
+
+node_modules/
+.next/
+out/
+build/
+.netlify/
+.vercel/
+.env*
+!.env.example
+*.log
+*.tsbuildinfo
+playwright-report/
+test-results/
+HIVEN_Phase*.ps1
+tsconfig.backup.json

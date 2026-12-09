@@ -1,0 +1,3 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap');
+:root{--bg:#FAF4EC;--hero:#FBF4E9;--bg3:#F2E6D3;--accent:#C79A67;--ink:#2A2118;--secondary:#4a3d30;--mark:#EDE3D4;--dark:#2B1F14;--light:#F6EEE2}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--ink);font-family:Outfit,Arial,sans-serif;-webkit-font-smoothing:antialiased}img{display:block;height:auto;user-select:none;-webkit-user-drag:none}button,a{font:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}

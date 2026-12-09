@@ -1,0 +1,11 @@
+export function bindGestures(stage:HTMLElement,step:(d:number)=>void,jump:(n:number)=>void,locked:()=>boolean){
+ let last=-Infinity,prev=0,sum=0,consumed=false, touch:{x:number;y:number}|null=null;
+ const wheel=(e:WheelEvent)=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();const now=performance.now();const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?stage.clientHeight:1);if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const fresh=now-last>160||Math.abs(d)>1.6*Math.abs(prev)+4;last=now;prev=d;if(fresh){sum=0;consumed=false;}if(locked()){sum=0;consumed=true;return;}if(consumed)return;if(sum*d<0)sum=0;sum+=d;if(Math.abs(sum)>=24){consumed=true;step(Math.sign(sum));sum=0;}};
+ const start=(e:TouchEvent)=>{if(e.touches.length===1&&!locked())touch={x:e.touches[0].clientX,y:e.touches[0].clientY};else touch=null;};
+ const move=(e:TouchEvent)=>{if(e.touches.length===1&&e.cancelable)e.preventDefault();};
+ const end=(e:TouchEvent)=>{if(!touch)return;const t=e.changedTouches[0],dy=touch.y-t.clientY,dx=touch.x-t.clientX;touch=null;if(!locked()&&Math.abs(dy)>40&&Math.abs(dy)>Math.abs(dx))step(Math.sign(dy));};
+ const cancel=()=>{touch=null;};
+ const key=(e:KeyboardEvent)=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.repeat)return;const el=e.target instanceof HTMLElement?e.target:null;if(el?.closest('input,textarea,select,[contenteditable=true]'))return;if(e.code==='Space'&&el?.closest('button,a'))return;const next=['ArrowDown','PageDown','Space'].includes(e.code),back=['ArrowUp','PageUp'].includes(e.code);if(!next&&!back&&e.code!=='Home'&&e.code!=='End')return;e.preventDefault();if(e.code==='Home'||e.code==='End'){jump(e.code==='Home'?0:3);return;}if(!locked())step(next?1:-1);};
+ stage.addEventListener('wheel',wheel,{passive:false});stage.addEventListener('touchstart',start,{passive:true});stage.addEventListener('touchmove',move,{passive:false});stage.addEventListener('touchend',end);stage.addEventListener('touchcancel',cancel);window.addEventListener('keydown',key);
+ return()=>{stage.removeEventListener('wheel',wheel);stage.removeEventListener('touchstart',start);stage.removeEventListener('touchmove',move);stage.removeEventListener('touchend',end);stage.removeEventListener('touchcancel',cancel);window.removeEventListener('keydown',key);};
+}
